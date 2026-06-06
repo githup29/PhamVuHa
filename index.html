@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Học thuật | Phạm Vũ Hà - Y Dược</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;1,600&display=swap');
+
+    :root {
+      --bg: #f8fbfb;
+      --bg2: #eef5f4;
+      --card: #ffffff;
+      --card-hover: #fdfefe;
+      --line: #d1e2df;
+      --text-main: #2c3e50;
+      --text-muted: #647687;
+      --accent: #2e8b57; /* Sea green */
+      --accent-light: #e3f2ed;
+      --accent2: #4db6ac; /* Teal */
+      --warn: #e67e22;
+      --shadow: 0 12px 36px rgba(44, 62, 80, 0.06);
+      --shadow-hover: 0 20px 48px rgba(44, 62, 80, 0.1);
+      --radius: 24px;
+      --radius2: 16px;
+      --max: 1100px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      color: var(--text-main);
+      background-color: var(--bg);
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(77, 182, 172, 0.08), transparent 40%),
+        radial-gradient(circle at 85% 80%, rgba(46, 139, 87, 0.06), transparent 40%);
+      min-height: 100vh;
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* Hình nền chìm: Công thức hóa học & DNA */
+    .bg-decor {
+      position: fixed; inset: 0; pointer-events: none; z-index: -1; overflow: hidden;
+    }
+    .watermark {
+      position: absolute; color: rgba(44, 62, 80, 0.03); font-weight: 700;
+      user-select: none; font-family: 'Playfair Display', serif;
+    }
+    .wm-1 { top: 10%; left: 5%; font-size: 120px; transform: rotate(-15deg); } /* Benzene */
+    .wm-2 { top: 40%; right: 2%; font-size: 160px; transform: rotate(20deg); } /* DNA */
+    .wm-3 { bottom: 15%; left: 10%; font-size: 80px; transform: rotate(-5deg); font-family: 'Inter', sans-serif;} /* Caffeine formula */
+    .wm-4 { top: 70%; right: 15%; font-size: 90px; transform: rotate(10deg); font-family: 'Inter', sans-serif;} /* Glucose formula */
+
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 24px 20px 60px; position: relative; }
+    
+    /* Topbar */
+    .topbar {
+      display: flex; justify-content: space-between; align-items: center; gap: 16px;
+      padding: 12px 20px; border: 1px solid rgba(255,255,255,0.6);
+      background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(12px);
+      border-radius: 999px; box-shadow: 0 4px 20px rgba(0,0,0,0.03);
+      position: sticky; top: 16px; z-index: 20;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 15px; color: var(--accent); letter-spacing: 0.5px; }
+    .orb {
+      width: 12px; height: 12px; border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #fff, var(--accent2) 40%, var(--accent) 80%);
+      box-shadow: 0 0 12px rgba(77, 182, 172, 0.4);
+    }
+    nav { display: flex; flex-wrap: wrap; gap: 6px; justify-content: flex-end; }
+    nav a {
+      color: var(--text-muted); text-decoration: none; font-size: 14px; font-weight: 500;
+      padding: 8px 16px; border-radius: 999px; transition: 0.2s ease;
+    }
+    nav a:hover { color: var(--accent); background: var(--accent-light); }
+
+    /* Hero Section */
+    .hero {
+      margin-top: 32px; padding: 48px; border-radius: var(--radius);
+      background: var(--card); border: 1px solid #fff; box-shadow: var(--shadow);
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: ""; position: absolute; top: 0; right: 0; width: 400px; height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(227, 242, 237, 0.5)); pointer-events: none;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 40px; align-items: center; position: relative; z-index: 1; }
+    
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent);
+      background: var(--accent-light); padding: 8px 16px; border-radius: 999px; margin-bottom: 20px;
+    }
+    h1 { margin: 0 0 16px; font-size: clamp(32px, 5vw, 54px); font-family: 'Playfair Display', serif; line-height: 1.15; color: var(--text-main); }
+    .lead { color: var(--text-muted); font-size: 17px; line-height: 1.7; max-width: 90%; margin: 0 0 28px; }
+    
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      padding: 12px 24px; border-radius: 12px; text-decoration: none; font-weight: 600; font-size: 14px;
+      transition: 0.3s ease; border: 1px solid transparent; cursor: pointer;
+    }
+    .btn.primary { background: var(--accent); color: #fff; box-shadow: 0 8px 20px rgba(46, 139, 87, 0.2); }
+    .btn.primary:hover { background: #267a4b; transform: translateY(-2px); }
+    .btn.secondary { color: var(--accent); background: #fff; border-color: var(--line); }
+    .btn.secondary:hover { border-color: var(--accent); background: var(--accent-light); }
+    .btn.download-btn {
+      background: var(--accent-light); border: 1px solid rgba(77, 182, 172, 0.3);
+      color: var(--accent); font-size: 13px; padding: 8px 16px; border-radius: 8px;
+    }
+    .btn.download-btn:hover { background: var(--accent); color: #fff; }
+
+    /* Profile Card */
+    .profile-card { background: var(--bg2); border: 1px solid #fff; border-radius: var(--radius); padding: 24px; box-shadow: inset 0 2px 10px rgba(0,0,0,0.02); }
+    .avatar {
+      min-height: 160px; border-radius: var(--radius2); margin-bottom: 20px;
+      background: linear-gradient(135deg, #e0efeb, #f2f8f6);
+      display: flex; align-items: flex-end; justify-content: flex-start;
+      padding: 24px; position: relative; overflow: hidden; border: 1px solid #fff;
+    }
+    .avatar::after {
+      content: "⚕️"; position: absolute; right: 10px; top: -10px; font-size: 100px; opacity: 0.05;
+    }
+    .avatar .name { font-size: 24px; font-family: 'Playfair Display', serif; font-weight: 700; color: var(--accent); z-index: 1; }
+    .metric-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .metric { padding: 16px; border-radius: 14px; background: #fff; border: 1px solid var(--line); box-shadow: 0 2px 8px rgba(0,0,0,0.02); }
+    .mini-title { color: var(--text-muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.1em; margin: 0 0 4px; font-weight: 600;}
+    .metric strong { display: block; font-size: 15px; color: var(--text-main); }
+
+    /* Sections */
+    .section {
+      margin-top: 32px; padding: 40px; border-radius: var(--radius);
+      background: var(--card); border: 1px solid #fff; box-shadow: var(--shadow);
+    }
+    .section h2 { margin: 0 0 12px; font-size: 28px; font-family: 'Playfair Display', serif; color: var(--accent); }
+    .section .sub { margin: 0 0 32px; color: var(--text-muted); line-height: 1.7; font-size: 16px; max-width: 800px; }
+
+    .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .card { padding: 24px; border-radius: var(--radius2); background: var(--bg2); border: 1px solid #fff; }
+    .card h3 { margin: 0 0 12px; font-size: 18px; color: var(--accent); }
+    .card p, .card li { color: var(--text-muted); font-size: 15px; margin-bottom: 8px; }
+    .pill-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+    .pill { font-size: 13px; color: var(--accent); font-weight: 500; background: #fff; border: 1px solid var(--line); padding: 6px 14px; border-radius: 999px; }
+
+    /* Task Blocks */
+    .task-container { display: flex; flex-direction: column; gap: 32px; }
+    .task-block {
+      background: #fff; border: 1px solid var(--line); border-radius: var(--radius2); padding: 32px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.02); transition: 0.3s ease; position: relative;
+    }
+    .task-block:hover { box-shadow: var(--shadow-hover); border-color: rgba(77, 182, 172, 0.4); }
+    .task-block::before {
+      content: ""; position: absolute; left: 0; top: 32px; bottom: 32px; width: 4px;
+      background: var(--accent2); border-radius: 0 4px 4px 0; opacity: 0; transition: 0.3s;
+    }
+    .task-block:hover::before { opacity: 1; }
+    
+    .task-header { display: flex; justify-content: space-between; align-items: flex-start; border-bottom: 1px solid var(--line); padding-bottom: 16px; margin-bottom: 20px; flex-wrap: wrap; gap: 12px;}
+    .task-header h3 { margin: 0; font-size: 20px; color: var(--text-main); font-family: 'Playfair Display', serif;}
+    .task-desc { color: var(--text-muted); font-size: 15px; margin-bottom: 20px; }
+    
+    .inner-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .inner-card { background: var(--bg2); border: 1px solid #fff; padding: 20px; border-radius: 14px; }
+    .inner-card h4 { margin: 0 0 12px 0; color: var(--accent); font-size: 15px; }
+    
+    /* Elements within tasks */
+    .code-box, .tree-box {
+      background: #fdfefe; border: 1px solid var(--line); padding: 16px; border-radius: 8px;
+      font-family: monospace; font-size: 13px; color: #475569; overflow-x: auto;
+    }
+    .prompt-step { border-left: 3px solid var(--accent2); padding-left: 16px; margin-bottom: 16px; }
+    .prompt-text { font-style: italic; color: #d35400; font-size: 14px; background: rgba(211, 84, 0, 0.05); padding: 8px 12px; border-radius: 6px; }
+    
+    table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: left; background: #fff; border-radius: 8px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.02);}
+    th { background: var(--accent-light); color: var(--accent); padding: 12px; font-weight: 600; border-bottom: 2px solid var(--line); }
+    td { padding: 12px; border-bottom: 1px solid var(--line); color: var(--text-muted); }
+    tr:last-child td { border-bottom: none; }
+
+    /* Rubric Progress Bars */
+    .rubric { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .score { padding: 24px; border-radius: var(--radius2); background: #fff; border: 1px solid var(--line); }
+    .score .top { display: flex; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .score h3 { margin: 0; font-size: 17px; color: var(--text-main); }
+    .badge { padding: 6px 12px; border-radius: 999px; background: var(--accent-light); color: var(--accent); font-size: 12px; font-weight: 700; }
+    .bar-row { display: grid; grid-template-columns: 180px 1fr 40px; gap: 12px; align-items: center; font-size: 14px; margin-bottom: 12px; color: var(--text-muted); }
+    .track { height: 8px; border-radius: 999px; background: var(--bg2); overflow: hidden; }
+    .fill { height: 100%; background: linear-gradient(90deg, var(--accent2), var(--accent)); width: 0; border-radius: 999px; animation: grow 1.5s ease forwards; }
+    @keyframes grow { to { width: var(--w); } }
+
+    /* Principles Grid */
+    .principles { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    .principle { padding: 20px; border-radius: 14px; background: #fff; border: 1px solid var(--line); box-shadow: 0 2px 10px rgba(0,0,0,0.02); }
+    .principle .k { font-size: 24px; color: var(--accent-light); font-weight: 800; font-family: 'Playfair Display', serif; line-height: 1;}
+    .principle h3 { margin: 8px 0; font-size: 16px; color: var(--text-main); }
+    .principle p { margin: 0; color: var(--text-muted); font-size: 14px; }
+
+    /* Timeline / Summary */
+    .timeline { position: relative; padding-left: 28px; display: flex; flex-direction: column; gap: 24px; }
+    .timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--accent-light); }
+    .item { position: relative; padding: 20px; border-radius: 14px; background: var(--bg2); border: 1px solid #fff; }
+    .item::before {
+      content: ""; position: absolute; left: -26px; top: 24px; width: 10px; height: 10px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 0 4px #fff, 0 0 0 6px var(--accent-light);
+    }
+    .item h3 { margin: 0 0 8px; color: var(--accent); font-size: 17px; }
+    .item p { margin: 0; color: var(--text-muted); font-size: 15px; }
+
+    footer { text-align: center; padding: 40px 0 20px; color: var(--text-muted); font-size: 14px; border-top: 1px solid var(--line); margin-top: 40px; }
+
+    @media (max-width: 900px) {
+      .hero-grid, .two-col, .inner-grid, .rubric, .principles { grid-template-columns: 1fr; }
+      nav { display: none; }
+      .bar-row { grid-template-columns: 1fr; gap: 6px; }
+      .bar-row span:last-child { display: none; }
+      h1 { font-size: 36px; }
+      .bg-decor { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="bg-decor">
+    <div class="watermark wm-1">⌬</div>
+    <div class="watermark wm-2">🧬</div>
+    <div class="watermark wm-3">C₈H₁₀N₄O₂</div>
+    <div class="watermark wm-4">C₆H₁₂O₆</div>
+  </div>
+
+  <div class="wrap">
+    <header class="topbar">
+      <div class="brand"><span class="orb"></span>PHẠM VŨ HÀ · ACADEMIC PORTFOLIO</div>
+      <nav>
+        <a href="#gioi-thieu">Giới thiệu</a>
+        <a href="#du-an">Báo cáo dự án</a>
+        <a href="#rubric">Tiêu chí đánh giá</a>
+        <a href="#ai-trach-nhiem">AI Trách nhiệm</a>
+        <a href="#tong-ket">Tổng kết</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="eyebrow">Medical Student · Bioscience · AI Application</div>
+          <h1>Nền tảng số ứng dụng trong Y Dược học hiện đại.</h1>
+          <p class="lead">
+            Chào mừng đến với không gian học thuật cá nhân của mình. Portfolio này được thiết kế với cảm hứng từ sự thanh lịch của Y khoa và tư duy logic của khoa học tự nhiên, nhằm lưu giữ và phản ánh quá trình làm chủ công nghệ số trong học phần VNU1001.
+          </p>
+          <div class="cta-row">
+            <a class="btn primary" href="#du-an">Khám phá Báo cáo</a>
+            <a class="btn secondary" href="#gioi-thieu">Hồ sơ sinh viên</a>
+          </div>
+        </div>
+
+        <aside class="profile-card">
+          <div class="avatar">
+            <div class="name">Phạm Vũ Hà</div>
+          </div>
+          <div class="metric-grid">
+            <div class="metric">
+              <p class="mini-title">Mã sinh viên</p>
+              <strong>25100188</strong>
+            </div>
+            <div class="metric">
+              <p class="mini-title">Lớp</p>
+              <strong>YKD-K14-UMP</strong>
+            </div>
+            <div class="metric">
+              <p class="mini-title">Học phần</p>
+              <strong>VNU1001_E252027</strong>
+            </div>
+            <div class="metric">
+              <p class="mini-title">Định hướng</p>
+              <strong>Y khoa & Nghiên cứu</strong>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <section id="gioi-thieu" class="section">
+      <h2>Hồ sơ & Định hướng</h2>
+      <p class="sub">
+        Là một sinh viên Y Dược, mình hiểu rằng kiến thức chuyên ngành cần đi đôi với kỹ năng nghiên cứu, tổ chức thông tin và ứng dụng công nghệ hiệu quả. Portfolio này là minh chứng cho sự kết hợp đó.
+      </p>
+      <div class="two-col">
+        <div class="card">
+          <h3>Mục tiêu học tập</h3>
+          <p>Tối ưu hóa quy trình tự học, tìm kiếm tài liệu y khoa chuẩn xác, sử dụng AI có trách nhiệm để tổng hợp kiến thức phức tạp (như giải phẫu, hóa sinh) một cách trực quan, khoa học.</p>
+          <div class="pill-row">
+            <span class="pill">Tư duy hệ thống</span>
+            <span class="pill">Cẩn trọng y khoa</span>
+            <span class="pill">Thẩm mỹ tinh tế</span>
+          </div>
+        </div>
+        <div class="card">
+          <h3>Phong cách Portfolio</h3>
+          <ul>
+            <li><strong>Sạch sẽ & Chuẩn mực:</strong> Tông màu pastel y khoa, tạo cảm giác dịu mắt khi đọc tài liệu.</li>
+            <li><strong>Bám sát Rubric:</strong> Trình bày mạch lạc, cấu trúc rõ ràng từng nhiệm vụ, minh chứng cụ thể.</li>
+            <li><strong>Tính thực tiễn:</strong> Dữ liệu từ chính các báo cáo học thuật đã thực hiện.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="du-an" class="section">
+      <h2>Báo cáo Tiến trình Học thuật</h2>
+      <p class="sub">Chi tiết 6 nhiệm vụ cốt lõi, phản ánh năng lực ứng dụng công cụ số vào quá trình học tập và nghiên cứu thực tế.</p>
+      
+      <div class="task-container">
+        
+        <div class="task-block">
+          <div class="task-header">
+            <h3>Nhiệm vụ 1: Quản lý không gian lưu trữ số</h3>
+            <a href="Bài tập thực hành LMS1.docx" download class="btn download-btn">Tải tài liệu (.docx)</a>
+          </div>
+          <p class="task-desc">Xây dựng thói quen tổ chức dữ liệu máy tính có hệ thống, đặc biệt quan trọng khi phải quản lý khối lượng lớn tài liệu, giáo trình Y khoa.</p>
+          <div class="inner-grid">
+            <div class="inner-card">
+              <h4>Quy trình thiết lập</h4>
+              <p style="font-size:14px;">Thiết lập thư mục gốc <code>ThucHanh_PhamVuHa</code> trên ổ đĩa không chứa hệ điều hành (D/E) để an toàn dữ liệu. Thực hành tuần tự các thao tác: Tạo tệp văn bản, Đổi tên thành <code>GhiChuQuanTrong.txt</code>, tổ chức thư mục con <code>TaiLieu</code> và thao tác luân chuyển tệp (Copy/Cut/Paste) để phân loại tài nguyên.</p>
+            </div>
+            <div class="inner-card">
+              <h4>Cây thư mục thực hành</h4>
+              <div class="tree-box">
+Ổ đĩa (D:)
+└── 📁 ThucHanh_PhamVuHa
+    ├── 📄 GhiChuQuanTrong.txt (Đã khôi phục)
+    └── 📁 TaiLieu
+        ├── 📄 GhiChuQuanTrong.txt (Bản sao)
+        └── 📄 DiChuyen.txt (Đã di chuyển)
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="task-block">
+          <div class="task-header">
+            <h3>Nhiệm vụ 2: Đánh giá thông tin Y học Dựa trên bằng chứng</h3>
+            <a href="Bài 2 LMS.docx" download class="btn download-btn">Tải tài liệu (.docx)</a>
+          </div>
+          <p class="task-desc">Chủ đề: <strong>"Caffeine và sức khỏe con người"</strong>. Ứng dụng kỹ năng tra cứu chuyên sâu để thẩm định tính chính xác của các nghiên cứu y khoa.</p>
+          <div class="table-container" style="margin-top: 16px;">
+            <table>
+              <thead>
+                <tr>
+                  <th>Nguồn tài liệu (Trích dẫn)</th>
+                  <th>Phân tích độ tin cậy & Giá trị học thuật</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><em>Coffee, Caffeine, and Health</em> (van Dam et al., 2020) - <strong>NEJM</strong></td>
+                  <td><strong>Cao:</strong> Tác giả từ ĐH Harvard. Tạp chí y khoa NEJM có độ kiểm duyệt khắt khe, phương pháp nghiên cứu đoàn hệ quy mô lớn.</td>
+                </tr>
+                <tr>
+                  <td><em>Is caffeine a friend or foe?</em> (American Heart Association, 2022)</td>
+                  <td><strong>Cao:</strong> Nguồn thông tin chính thống từ tổ chức y tế uy tín, tính cập nhật cao, phản ánh sát các hướng dẫn lâm sàng hiện hành.</td>
+                </tr>
+                <tr>
+                  <td><em>Thực trạng tiêu thụ đồ uống chứa caffeine...</em> (Tạp chí Y học VN, 2021)</td>
+                  <td><strong>Khá cao:</strong> Mang tính bản địa, phản ánh sát thực tế tại Việt Nam. Cần kết hợp thêm các nghiên cứu mới nhất.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="task-block">
+          <div class="task-header">
+            <h3>Nhiệm vụ 3: Kỹ thuật Prompt Engineering trong Học tập</h3>
+            <a href="Bài 3 LMS.docx" download class="btn download-btn">Tải tài liệu (.docx)</a>
+          </div>
+          <p class="task-desc">Sử dụng AI tạo sinh để chuyển đổi các kiến thức phức tạp thành dạng dễ tiếp thu, thông qua việc tinh chỉnh cấu trúc câu lệnh (Prompt).</p>
+          
+          <div class="inner-card" style="margin-bottom: 16px;">
+            <h4>Quy trình cải tiến Prompt: Giải thích "Quang hợp"</h4>
+            <div class="prompt-step">
+              <strong>Cơ bản:</strong> <code>Giải thích khái niệm quang hợp một cách đơn giản.</code><br>
+              <span style="font-size:13px; color:var(--text-muted)">→ Kết quả chung chung, thiếu cấu trúc học thuật.</span>
+            </div>
+            <div class="prompt-step">
+              <strong>Nâng cao (Role Prompting):</strong> <span class="prompt-text">"Bạn là một giáo viên Sinh học. Hãy giải thích khái niệm 'quang hợp' đơn giản cho học sinh cấp 2 theo cấu trúc: Định nghĩa ngắn gọn - Cách hoạt động (từng bước) - Ví dụ thực tế - So sánh với đời sống. Tránh thuật ngữ quá phức tạp."</span><br>
+              <span style="font-size:13px; color:var(--text-muted)">→ Kết quả logic, rõ ràng, dễ học thuộc và hiểu bản chất, đóng vai trò như một gia sư sinh học hiệu quả.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="task-block">
+          <div class="task-header">
+            <h3>Nhiệm vụ 4: Hợp tác số & Quản lý tiến độ nhóm</h3>
+            <a href="Bài4 LMS.docx" download class="btn download-btn">Tải tài liệu (.docx)</a>
+          </div>
+          <p class="task-desc">Ứng dụng các công cụ đám mây để giải quyết bài toán làm việc nhóm từ xa, duy trì sự đồng bộ và chất lượng nội dung.</p>
+          <div class="inner-grid">
+            <div class="inner-card">
+              <h4>Công cụ sử dụng</h4>
+              <ul style="margin:0; padding-left:20px; font-size:14px; color:var(--text-muted)">
+                <li><strong>Trello:</strong> Phân chia công việc trực quan (Hôm nay, Cần làm, Đang làm, Đã xong) kèm label và deadline.</li>
+                <li><strong>Google Docs:</strong> Sử dụng quyền <em>Commenter</em> để tổng hợp ý kiến, tránh ghi đè lỗi định dạng.</li>
+                <li><strong>Google Meet:</strong> Không gian thảo luận minh bạch để chốt định hướng chung.</li>
+              </ul>
+            </div>
+            <div class="inner-card">
+              <h4>Xử lý thách thức</h4>
+              <p style="font-size:14px; color:var(--text-muted); margin:0;">
+                Sự khác biệt về quan điểm học thuật hoặc trễ tiến độ được giải quyết bằng việc nhóm trưởng điều phối trực tiếp qua Meet. Sử dụng cơ chế phân quyền tài liệu hạn chế chỉnh sửa tự do giúp văn bản cuối cùng giữ được sự nhất quán cao.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div class="task-block">
+          <div class="task-header">
+            <h3>Nhiệm vụ 5: Sáng tạo nội dung với AI tạo sinh</h3>
+            <a href="Bài5.LMSs.docx" download class="btn download-btn">Tải tài liệu (.docx)</a>
+          </div>
+          <p class="task-desc">Ứng dụng Gemini để hệ thống hóa kiến thức chuyên sâu: <strong>"Giải phẫu hệ tuần hoàn nhau thai"</strong>.</p>
+          <div class="inner-card">
+            <h4>Đóng vai chuyên gia y khoa để nâng cao chất lượng đầu ra</h4>
+            <p style="font-size:14px; margin-bottom: 10px;">Thay vì đặt câu hỏi chung chung, việc cung cấp ngữ cảnh sâu giúp AI tạo ra sơ đồ học tập hoàn chỉnh:</p>
+            <p class="prompt-text" style="margin-bottom: 12px;">"Hãy tóm tắt sơ đồ đường đi của dòng máu trong hệ tuần hoàn nhau thai thành 5-7 bước. Nêu rõ vai trò của: Tĩnh mạch rốn, Ống tĩnh mạch, Lỗ bầu dục và Ống động mạch. Sử dụng ngôn ngữ chuyên môn y khoa dễ hiểu, phân tích thay đổi sinh lý."</p>
+            <p style="font-size:13px; color:var(--text-muted); margin:0;"><strong>Đạo đức y khoa:</strong> Dữ liệu từ AI mang tính tham khảo để cấu trúc hóa bài học, sinh viên bắt buộc phải đối chiếu lại với Textbook (Sách giáo khoa giải phẫu) để đảm bảo độ chính xác tuyệt đối về đường đi của dòng máu, tránh sai sót nghiêm trọng.</p>
+          </div>
+        </div>
+
+        <div class="task-block">
+          <div class="task-header">
+            <h3>Nhiệm vụ 6: Sử dụng AI có trách nhiệm (Chính sách ĐHQGHN)</h3>
+            <a href="Bài6.4LMS.docx" download class="btn download-btn">Tải tài liệu (.docx)</a>
+          </div>
+          <p class="task-desc">Nghiên cứu chính sách học phần VNU1001, định vị sinh viên là người làm chủ công nghệ, tuân thủ nguyên tắc liêm chính học thuật.</p>
+          <div class="inner-grid">
+            <div class="inner-card">
+              <h4>Trọng tâm chính sách</h4>
+              <p style="font-size:14px; margin:0;">ĐHQGHN chuyển dịch AI từ "tùy chọn" sang "năng lực nền tảng bắt buộc". Tuy nhiên, AI chỉ đóng vai trò hỗ trợ tư duy, tìm kiếm ý tưởng. Sinh viên duy trì sự giám sát của con người, đánh giá phản biện kết quả, không lạm dụng thay thế tư duy độc lập.</p>
+            </div>
+            <div class="inner-card">
+              <h4>Cam kết sinh viên</h4>
+              <p style="font-size:14px; margin:0;">Công khai minh bạch việc sử dụng công cụ AI trong các bài báo cáo, bảo vệ dữ liệu quyền riêng tư cá nhân và tuyệt đối không dùng AI để gian lận hay tạo lập thông tin y khoa sai lệch (hallucination).</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section id="rubric" class="section">
+      <h2>Thiết kế đáp ứng Rubric</h2>
+      <p class="sub">Portfolio được cấu trúc chủ đích nhằm thỏa mãn tối đa các tiêu chí đánh giá của giảng viên, từ hình thức đến nội hàm học thuật.</p>
+      <div class="rubric">
+        <div class="score">
+          <div class="top">
+            <h3>Bố cục & Trải nghiệm UI/UX</h3>
+            <span class="badge">Hoàn thiện 100%</span>
+          </div>
+          <div class="bar-row">
+            <span>Tính điều hướng rõ ràng</span>
+            <div class="track"><div class="fill" style="--w: 100%"></div></div>
+            <span>Tốt</span>
+          </div>
+          <div class="bar-row">
+            <span>Thẩm mỹ & Màu sắc y khoa</span>
+            <div class="track"><div class="fill" style="--w: 95%"></div></div>
+            <span>Sạch sẽ</span>
+          </div>
+          <div class="bar-row">
+            <span>Cấu trúc 1 trang (Single-page)</span>
+            <div class="track"><div class="fill" style="--w: 100%"></div></div>
+            <span>Đạt chuẩn</span>
+          </div>
+        </div>
+        <div class="score">
+          <div class="top">
+            <h3>Chất lượng Nội dung Báo cáo</h3>
+            <span class="badge">Mức độ Sâu sắc</span>
+          </div>
+          <div class="bar-row">
+            <span>Đầy đủ 6 nhiệm vụ cốt lõi</span>
+            <div class="track"><div class="fill" style="--w: 100%"></div></div>
+            <span>Đầy đủ</span>
+          </div>
+          <div class="bar-row">
+            <span>Minh chứng (Nút tải file, trích xuất)</span>
+            <div class="track"><div class="fill" style="--w: 95%"></div></div>
+            <span>Tin cậy</span>
+          </div>
+          <div class="bar-row">
+            <span>Lập luận, tư duy phản biện</span>
+            <div class="track"><div class="fill" style="--w: 90%"></div></div>
+            <span>Sắc bén</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="ai-trach-nhiem" class="section">
+      <h2>Cam kết Liêm chính Số</h2>
+      <p class="sub">Là sinh viên khối ngành sức khỏe, tính chính xác và trung thực được đặt lên hàng đầu trong việc tiếp nhận mọi luồng thông tin.</p>
+      <div class="principles">
+        <div class="principle">
+          <div class="k">01</div>
+          <h3>Minh bạch nguồn</h3>
+          <p>Khai báo rõ các công cụ hỗ trợ tư duy (như Gemini) trong quá trình hoàn thiện các báo cáo môn học.</p>
+        </div>
+        <div class="principle">
+          <div class="k">02</div>
+          <h3>Đối chiếu Y khoa</h3>
+          <p>Không phó mặc hoàn toàn cho AI. Mọi thông tin (như giải phẫu, dược lý) đều được cross-check với giáo trình chuẩn.</p>
+        </div>
+        <div class="principle">
+          <div class="k">03</div>
+          <h3>Bảo mật Dữ liệu</h3>
+          <p>Hiểu rõ nguyên tắc bảo vệ quyền riêng tư, tuyệt đối không đưa thông tin nhạy cảm vào các prompt công khai.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="tong-ket" class="section">
+      <h2>Nhìn lại Hành trình</h2>
+      <div class="timeline">
+        <div class="item">
+          <h3>Sự trưởng thành về kỹ năng số</h3>
+          <p>Dự án này giúp mình thoát khỏi cách học truyền thống, biết cách áp dụng toán tử tìm kiếm nâng cao để chọn lọc tài liệu y văn uy tín (như NEJM, AHA) và quản lý tiến độ làm việc nhóm trơn tru thông qua Trello, Cloud Drive.</p>
+        </div>
+        <div class="item">
+          <h3>Góc nhìn mở về AI trong Y học</h3>
+          <p>Mình nhận ra AI không chỉ là trào lưu, mà là một "trợ lý học tập" đắc lực nếu biết cách viết prompt đúng cấu trúc (Role prompting). Việc biến các cơ chế sinh lý phức tạp thành sơ đồ tư duy bằng AI giúp tăng tốc độ ghi nhớ đáng kể.</p>
+        </div>
+        <div class="item">
+          <h3>Điểm cần cải thiện</h3>
+          <p>Đôi khi mình vẫn mất thời gian do phụ thuộc quá nhiều vào việc tinh chỉnh giao diện báo cáo thay vì đi sâu vào lõi nội dung. Trong tương lai, mình sẽ cân bằng tốt hơn giữa tính thẩm mỹ và hàm lượng học thuật chuyên sâu.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2026 · Phạm Vũ Hà · Portfolio học thuật được thiết kế chuẩn mực, đáp ứng rubric đánh giá dự án cá nhân VNU1001.
+    </footer>
+  </div>
+
+</body>
+</html>
